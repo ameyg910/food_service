@@ -1,0 +1,61 @@
+<!-- DEMO REQUEST -->
+<section id="demo">
+  <div class="container">
+    <div class="demo-section reveal">
+      <div class="demo-grid">
+        <div>
+          <div class="section-eyebrow">Free Demo</div>
+          <h2 class="section-title" style="font-size:clamp(32px,4vw,48px);">Send us 3 dishes. <em>We'll show you the difference.</em></h2>
+          <p style="color:var(--text-mute);font-size:17px;margin-bottom:32px;">Free, no-strings demo. We'll send you 3 transformed images of your dishes within 48 hours. If you don't see why this changes your business, walk away. Most don't.</p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Free 3-image demo, no card required</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Delivered to WhatsApp within 48 hours</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Yours to keep, even if you don't sign up</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="demo-form" onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch on WhatsApp within 24 hours.');">
+          <div class="input-group">
+            <input type="text" id="name" placeholder=" " required />
+            <label for="name">Your name</label>
+          </div>
+          <div class="input-group">
+            <input type="text" id="restaurant" placeholder=" " required />
+            <label for="restaurant">Restaurant name</label>
+          </div>
+          <div class="input-group">
+            <input type="tel" id="whatsapp" placeholder=" " required />
+            <label for="whatsapp">WhatsApp number</label>
+          </div>
+          <div class="input-group">
+            <textarea id="dishes" rows="3" placeholder=" "></textarea>
+            <label for="dishes">3 dishes you'd like us to transform</label>
+          </div>
+          <div class="file-drop">
+            <div class="upload-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 4v18M9 11l7-7 7 7" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="5" y="22" width="22" height="6" rx="1.5" stroke="#d4a661" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p>Drop existing photos here <span style="color:var(--text-dim);">(optional)</span></p>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;justify-content:center;">
+            Send my free demo request <span class="arrow">→</span>
+          </button>
+          <p style="font-size:12px;color:var(--text-dim);text-align:center;">By submitting you agree to receive WhatsApp updates from Plated. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

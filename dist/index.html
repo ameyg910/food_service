@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plated — AI Food Photography for Restaurants | More Orders, Better Visuals</title>
+<meta name="description" content="Premium AI-generated food images for Zomato, Swiggy & your menu. Turn boring photos into high-converting visuals that drive +30% more orders." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<!-- NAV -->
+<nav>
+  <div class="container inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">P</span>
+      Plated
+    </a>
+    <div class="nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Our Work</a>
+      <a href="#how">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#demo" class="btn btn-primary" style="padding:10px 20px;font-size:13px;">Get Free Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-3d"></canvas>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Trusted by 200+ restaurants in India</div>
+        <h1 class="hero-title">Your food looks <em>this good.</em><br/>Your photos should too.</h1>
+        <p class="hero-sub">Turn dull menu images into hyper-realistic, conversion-driving visuals built for Zomato, Swiggy, and your social channels — without a photoshoot.</p>
+        <div class="hero-ctas">
+          <a href="#demo" class="btn btn-primary">Get free demo images <span class="arrow">→</span></a>
+          <a href="#transformations" class="btn btn-ghost">See transformations</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">+<span class="counter" data-target="34">0</span>%</div><div class="label">More clicks</div></div>
+          <div class="hero-stat"><div class="num"><span class="counter" data-target="48">0</span>h</div><div class="label">Avg delivery</div></div>
+          <div class="hero-stat"><div class="num"><span class="counter" data-target="200">0</span>+</div><div class="label">Restaurants</div></div>
+        </div>
+      </div>
+
+      <!-- Hero Before/After -->
+      <div class="ba-slider" data-ba>
+        <div class="img-layer ba-before">
+          <img src="assets/images/burger-before.png" alt="Phone shot of a burger under bad lighting" class="food-img" />
+          <span class="ba-caption before-caption">Phone shot &middot; Bad lighting</span>
+        </div>
+        <div class="img-layer ba-after">
+          <img src="assets/images/burger-after.png" alt="AI-enhanced studio quality burger" class="food-img" />
+          <span class="ba-caption after-caption">AI-enhanced &middot; Studio quality</span>
+        </div>
+        <span class="ba-label before">Before</span>
+        <span class="ba-label after">After</span>
+        <div class="ba-handle"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">The Problem</div>
+        <h2 class="section-title">Bad photos are <em>silently killing</em> your orders.</h2>
+        <p class="section-sub">Your dishes are great. But on Zomato and Swiggy, customers don't taste your food — they tap on the photo. And right now, they're scrolling past yours.</p>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="big">+<span class="counter" data-target="30">0</span>%</div>
+            <div class="desc">More clicks with high-quality photos vs phone shots</div>
+          </div>
+          <div class="stat-card">
+            <div class="big"><span class="counter" data-target="3">0</span>s</div>
+            <div class="desc">Average time customer spends on each listing</div>
+          </div>
+          <div class="stat-card">
+            <div class="big"><span class="counter" data-target="73">0</span>%</div>
+            <div class="desc">Of customers say photos influence their order</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zomato-mock reveal">
+        <div class="zomato-mock-header">
+          <span class="pill">LIVE</span>
+          <span style="font-size:13px;color:var(--text-mute);">Zomato · Pizza Near Me</span>
+        </div>
+
+        <div class="restaurant-card bad">
+          <div class="thumb">
+            <svg class="food-svg" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+              <rect width="120" height="90" fill="#2a241c"/>
+              <ellipse cx="60" cy="50" rx="40" ry="28" fill="#5a3818"/>
+              <ellipse cx="60" cy="48" rx="34" ry="22" fill="#8a6432"/>
+              <circle cx="50" cy="42" r="3" fill="#a82828"/><circle cx="68" cy="50" r="3" fill="#a82828"/>
+            </svg>
+          </div>
+          <div>
+            <div class="name">Mario's Pizza Corner</div>
+            <div class="meta">⭐ 3.8 · 30-45 min · ₹400 for two</div>
+          </div>
+          <div class="clicks">
+            <div class="num">↓ 2.1%</div>
+            <div class="label">CTR</div>
+          </div>
+        </div>
+
+        <div class="restaurant-card good">
+          <div class="thumb">
+            <svg class="food-svg" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="pz-bg" cx="0.5" cy="0.5"><stop offset="0" stop-color="#3a2818"/><stop offset="1" stop-color="#0a0705"/></radialGradient>
+                <radialGradient id="pz-base" cx="0.5" cy="0.5"><stop offset="0" stop-color="#f5d28b"/><stop offset="1" stop-color="#7a5028"/></radialGradient>
+              </defs>
+              <rect width="120" height="90" fill="url(#pz-bg)"/>
+              <ellipse cx="60" cy="48" rx="46" ry="32" fill="url(#pz-base)"/>
+              <ellipse cx="60" cy="46" rx="40" ry="26" fill="#c84028"/>
+              <circle cx="48" cy="40" r="4" fill="#fff8e8"/><circle cx="68" cy="44" r="4" fill="#fff8e8"/>
+              <circle cx="58" cy="54" r="4" fill="#fff8e8"/><circle cx="72" cy="38" r="4" fill="#fff8e8"/>
+              <path d="M 45 36 L 47 39 M 65 50 L 67 53" stroke="#3d6a20" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="name">Bella Cucina Pizzeria</div>
+            <div class="meta">⭐ 4.6 · 25-35 min · ₹450 for two</div>
+          </div>
+          <div class="clicks">
+            <div class="num">↑ 8.4%</div>
+            <div class="label">CTR</div>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:20px;font-style:italic;">Same dish. Same price. <span style="color:var(--gold-2);">4× the orders.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">The Solution</div>
+      <h2 class="section-title">We turn your dishes into <em>visual cravings.</em></h2>
+      <p class="section-sub">Every dish in your menu, reimagined as a high-end commercial photograph. No food stylist. No studio. Just stunning images that make people hungry.</p>
+    </div>
+
+    <div class="dish-grid reveal">
+      <div class="dish-card">
+        <img src="assets/images/margherita.png" alt="Wood-fired Margherita pizza with fresh basil and mozzarella" class="dish-img" loading="lazy" />
+        <div class="dish-overlay">
+          <div class="dish-tag">Italian</div>
+          <div class="dish-name">Margherita</div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="assets/images/smash-burger.png" alt="Stacked double smash burger with melted cheese, lettuce and tomato" class="dish-img" loading="lazy" />
+        <div class="dish-overlay">
+          <div class="dish-tag">American</div>
+          <div class="dish-name">Smash Burger</div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="assets/images/chicken-biryani.png" alt="Steaming clay pot of chicken biryani garnished with mint and saffron" class="dish-img" loading="lazy" />
+        <div class="dish-overlay">
+          <div class="dish-tag">Indian</div>
+          <div class="dish-name">Chicken Biryani</div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="assets/images/chocolate-decadence.png" alt="Molten chocolate lava cake with vanilla ice cream and fresh berries" class="dish-img" loading="lazy" />
+        <div class="dish-overlay">
+          <div class="dish-tag">Dessert</div>
+          <div class="dish-name">Chocolate Decadence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center;margin-top:48px;color:var(--text-mute);font-size:16px;">
+      Upload menu &nbsp;<span style="color:var(--gold-2)">→</span>&nbsp; We generate visuals &nbsp;<span style="color:var(--gold-2)">→</span>&nbsp; You upload to Zomato/Swiggy &nbsp;<span style="color:var(--gold-2)">→</span>&nbsp; Watch orders climb
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATIONS GRID -->
+<section id="transformations">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Transformations</div>
+      <h2 class="section-title">Same dish. <em>Different revenue.</em></h2>
+      <p class="section-sub">A few of the dishes we've reimagined. This is what your menu starts looking like when it's built for the scroll.</p>
+    </div>
+
+    <div class="ba-grid reveal">
+      <!-- Tile 1 -->
+      <div class="ba-tile">
+        <span class="tile-tag">Paneer Tikka</span>
+        <img src="assets/images/paneer-tikka-after.jpg" alt="AI-enhanced studio shot of paneer tikka skewers with mint chutney" class="food-img" loading="lazy" />
+      </div>
+
+      <!-- Tile 2 -->
+      <div class="ba-tile">
+        <span class="tile-tag">Pasta Carbonara</span>
+        <img src="assets/images/pasta-carbonara-after.jpg" alt="AI-enhanced studio shot of spaghetti carbonara with parmesan and pancetta" class="food-img" loading="lazy" />
+      </div>
+
+      <!-- Tile 3 -->
+      <div class="ba-tile">
+        <span class="tile-tag">Mango Lassi</span>
+        <img src="assets/images/mango-lassi-after.jpg" alt="AI-enhanced studio shot of mango lassi in a tall glass with mango chunks on top" class="food-img" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">How It Works</div>
+      <h2 class="section-title" style="margin:0 auto 20px;">From bad photos to better revenue. <em>In 4 days.</em></h2>
+      <p class="section-sub" style="margin:0 auto 64px;">No equipment. No food stylist. No reshoots. Just send your menu and watch the magic.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="num">Step 01</div>
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 6h20v16H4z" stroke="#d4a661" stroke-width="1.5"/>
+            <path d="M4 10h20M9 14h10M9 17h7" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Send your menu</h3>
+        <p>Share your dish list, current photos, and any style preferences via WhatsApp. Takes 5 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 02</div>
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="10" stroke="#d4a661" stroke-width="1.5"/>
+            <path d="M14 8v6l4 2" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2" fill="#d4a661"/>
+          </svg>
+        </div>
+        <h3>We craft visuals</h3>
+        <p>Our AI + design team produces hyper-realistic, on-brand food photography for every dish.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 03</div>
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4v16M8 12l6-6 6 6" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="4" y="20" width="20" height="4" rx="1" stroke="#d4a661" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>You upload</h3>
+        <p>Drop the new images into Zomato, Swiggy, Instagram, or your website. We can guide you through it.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 04</div>
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 22l6-8 4 4 8-12" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="6" r="2" fill="#d4a661"/>
+          </svg>
+        </div>
+        <h3>Orders climb</h3>
+        <p>Customers click. Customers order. Repeat customers come back. Your revenue chart turns up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">Pricing</div>
+      <h2 class="section-title" style="margin:0 auto 20px;">Simple plans. <em>Stupid-good ROI.</em></h2>
+      <p class="section-sub" style="margin:0 auto 64px;">Most restaurants make their money back in the first week. Free demo, no commitment.</p>
+    </div>
+
+    <div class="pricing reveal">
+      <div class="price-card">
+        <div class="tier">Starter</div>
+        <div class="price"><span class="currency">₹</span>4,999<span class="period"> /one-time</span></div>
+        <p class="desc">Perfect for testing the waters. Get your top sellers shining.</p>
+        <ul>
+          <li>10 hyper-realistic dish images</li>
+          <li>2 style variations per dish</li>
+          <li>Optimized for Zomato &amp; Swiggy</li>
+          <li>4-day delivery</li>
+          <li>WhatsApp support</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost">Start with Starter <span class="arrow">→</span></a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="tier">Growth</div>
+        <div class="price"><span class="currency">₹</span>12,999<span class="period"> /one-time</span></div>
+        <p class="desc">Our most chosen plan. Cover your full menu, drive serious order volume.</p>
+        <ul>
+          <li>30 hyper-realistic dish images</li>
+          <li>3 style variations per dish</li>
+          <li>Free menu audit + recommendations</li>
+          <li>Priority 3-day delivery</li>
+          <li>2 free revisions per image</li>
+          <li>Dedicated account manager</li>
+        </ul>
+        <a href="#demo" class="btn btn-primary">Get Growth plan <span class="arrow">→</span></a>
+      </div>
+
+      <div class="price-card">
+        <div class="tier">Premium</div>
+        <div class="price"><span class="currency">₹</span>29,999<span class="period"> /one-time</span></div>
+        <p class="desc">For chains and restaurants serious about owning their visual identity.</p>
+        <ul>
+          <li>Unlimited dish images</li>
+          <li>Custom brand style guide</li>
+          <li>Social media + ad creatives</li>
+          <li>48-hour priority delivery</li>
+          <li>Unlimited revisions</li>
+          <li>Quarterly menu refresh included</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost">Go Premium <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:32px;color:var(--text-mute);font-size:14px;">
+      <span style="color:var(--gold-2);">✓</span> Free sample on every plan &nbsp; · &nbsp;
+      <span style="color:var(--gold-2);">✓</span> No subscription &nbsp; · &nbsp;
+      <span style="color:var(--gold-2);">✓</span> Refund if you're not blown away
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">What Owners Say</div>
+      <h2 class="section-title">200+ restaurants. <em>One result.</em></h2>
+      <p class="section-sub">Don't take our word for it. Here's what restaurant owners across India are saying.</p>
+    </div>
+
+    <div class="testimonials reveal">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Within 10 days of updating our Swiggy photos, weekly orders went up by almost 40%. Same dishes, same prices — just better photos. Wish we'd done this years ago.</p>
+        <div class="author">
+          <div class="avatar">RK</div>
+          <div>
+            <div class="name">Rohit Khanna</div>
+            <div class="role">Owner · Spice Route, Mumbai</div>
+          </div>
+        </div>
+        <span class="metric">+38% orders in 2 weeks</span>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">We were spending ₹15K every quarter on a photographer. Plated does it for less, in a fraction of the time, and honestly the photos look better. No-brainer.</p>
+        <div class="author">
+          <div class="avatar">PS</div>
+          <div>
+            <div class="name">Priya Sharma</div>
+            <div class="role">Co-founder · Crust &amp; Crumb Pizzeria</div>
+          </div>
+        </div>
+        <span class="metric">Saved ₹60K/year</span>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">My biryani photo on Zomato was honestly embarrassing. New image went up Tuesday. Friday's order count was the best Friday we've had in 8 months. That's it. That's the review.</p>
+        <div class="author">
+          <div class="avatar">AS</div>
+          <div>
+            <div class="name">Aamir Siddiqui</div>
+            <div class="role">Owner · Nawabi Dastarkhwan, Lucknow</div>
+          </div>
+        </div>
+        <span class="metric">Best Friday in 8 months</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO REQUEST -->
+<section id="demo">
+  <div class="container">
+    <div class="demo-section reveal">
+      <div class="demo-grid">
+        <div>
+          <div class="section-eyebrow">Free Demo</div>
+          <h2 class="section-title" style="font-size:clamp(32px,4vw,48px);">Send us 3 dishes. <em>We'll show you the difference.</em></h2>
+          <p style="color:var(--text-mute);font-size:17px;margin-bottom:32px;">Free, no-strings demo. We'll send you 3 transformed images of your dishes within 48 hours. If you don't see why this changes your business, walk away. Most don't.</p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Free 3-image demo, no card required</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Delivered to WhatsApp within 48 hours</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(212,166,97,0.15);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:14px;">✓</div>
+              <span style="color:var(--text);">Yours to keep, even if you don't sign up</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="demo-form" onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch on WhatsApp within 24 hours.');">
+          <div class="input-group">
+            <input type="text" id="name" placeholder=" " required />
+            <label for="name">Your name</label>
+          </div>
+          <div class="input-group">
+            <input type="text" id="restaurant" placeholder=" " required />
+            <label for="restaurant">Restaurant name</label>
+          </div>
+          <div class="input-group">
+            <input type="tel" id="whatsapp" placeholder=" " required />
+            <label for="whatsapp">WhatsApp number</label>
+          </div>
+          <div class="input-group">
+            <textarea id="dishes" rows="3" placeholder=" "></textarea>
+            <label for="dishes">3 dishes you'd like us to transform</label>
+          </div>
+          <div class="file-drop">
+            <div class="upload-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 4v18M9 11l7-7 7 7" stroke="#d4a661" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="5" y="22" width="22" height="6" rx="1.5" stroke="#d4a661" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p>Drop existing photos here <span style="color:var(--text-dim);">(optional)</span></p>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;justify-content:center;">
+            Send my free demo request <span class="arrow">→</span>
+          </button>
+          <p style="font-size:12px;color:var(--text-dim);text-align:center;">By submitting you agree to receive WhatsApp updates from Plated. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:24px;"><span class="dot"></span> The math is simple</div>
+      <h2><em>Bad photos</em> are costing you <em>money every day.</em></h2>
+      <p class="sub">Every customer who scrolled past your listing this week could've been an order. Every week you wait is revenue gone.</p>
+      <a href="#demo" class="btn btn-primary" style="font-size:16px;padding:18px 40px;">Get your free demo now <span class="arrow">→</span></a>
+      <p style="margin-top:24px;color:var(--text-dim);font-size:13px;">200+ restaurants started here. Most are still here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container inner">
+    <div class="logo"><span class="logo-mark">P</span> Plated</div>
+    <div>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#demo">Demo</a>
+    </div>
+    <div>© 2026 Plated · Made for restaurants in India</div>
+  </div>
+</footer>
+
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
